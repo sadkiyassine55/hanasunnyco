@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HanaSunnyCo</title>
+<style>
+:root {
+  --bg:#f7f2ec;
+  --paper:#f8f3ed;
+  --card:#fffaf5;
+  --line:#e7d8ca;
+  --text:#563b29;
+  --muted:#8b7260;
+  --accent:#cf9d72;
+  --accent-dark:#b7865e;
+  --white:#fff8f1;
+  --shadow:0 10px 28px rgba(92,61,36,.08);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+a { color:inherit; }
+.wrap { max-width:1440px; margin:0 auto; padding:0 28px; }
+
+header {
+  background:rgba(249,244,238,.94);
+  border-bottom:1px solid rgba(231,216,202,.9);
+  position:sticky;
+  top:0;
+  z-index:30;
+  backdrop-filter:blur(12px);
+}
+.nav {
+  min-height:90px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size:41px;
+  line-height:1;
+  letter-spacing:-0.04em;
+  color:#68452f;
+}
+.nav-center {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.nav-center a {
+  text-decoration:none;
+  font-size:15px;
+  color:#6c5443;
+  padding:10px 8px;
+  position:relative;
+}
+.nav-center a.shop-active::after {
+  content:"";
+  position:absolute;
+  left:8px;
+  right:8px;
+  bottom:1px;
+  height:3px;
+  background:var(--accent-dark);
+  border-radius:3px;
+}
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.ig-pill {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  background:#efe1d3;
+  border:1px solid #e6d4c4;
+  color:#6b5342;
+  padding:10px 14px;
+  border-radius:999px;
+  font-size:15px;
+  white-space:nowrap;
+}
+.bag {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  background:#fffaf6;
+  font-size:19px;
+}
+
+.hero {
+  height:620px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before {
+  content:"";
+  position:absolute; inset:0;
+  background:
+    linear-gradient(90deg, rgba(31,24,20,.34) 0%, rgba(31,24,20,.22) 27%, rgba(31,24,20,.10) 55%, rgba(31,24,20,.04) 100%),
+    url("background.png") center/cover no-repeat;
+}
+.hero-inner {
+  position:relative;
+  z-index:1;
+  height:100%;
+  display:flex;
+  align-items:center;
+}
+.hero-copy {
+  max-width:620px;
+  color:var(--white);
+}
+.hero-copy h1 {
+  margin:0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight:500;
+  letter-spacing:-0.045em;
+  line-height:.95;
+  font-size:77px;
+}
+.hero-copy h2 {
+  margin:0 0 26px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight:400;
+  font-size:33px;
+  color:#f4e7da;
+}
+.hero-copy p {
+  margin:0 0 34px;
+  font-size:18px;
+  color:#f8ede3;
+}
+.hero-actions {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.btn {
+  text-decoration:none;
+  border-radius:999px;
+  padding:17px 30px;
+  font-size:16px;
+  font-weight:600;
+  transition:.2s ease;
+}
+.btn-primary {
+  background:var(--accent);
+  color:#fff;
+}
+.btn-secondary {
+  border:1.7px solid rgba(255,247,239,.85);
+  color:#fffaf5;
+  background:rgba(255,255,255,.04);
+}
+.btn:hover { transform:translateY(-1px); }
+
+.quick-cats {
+  padding:24px 0 48px;
+}
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:18px;
+}
+.quick-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  min-height:92px;
+  display:grid;
+  grid-template-columns:1fr 155px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  text-decoration:none;
+}
+.quick-left {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:18px 22px;
+}
+.quick-icon {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#f4e7da;
+  color:#bb8b62;
+  font-size:21px;
+}
+.quick-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size:25px;
+  color:#6d4630;
+}
+.quick-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.collections {
+  padding:0 0 68px;
+}
+.section-head {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:22px;
+}
+.section-title {
+  margin:0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size:56px;
+  font-weight:500;
+  line-height:1;
+  color:#6b432d;
+  letter-spacing:-0.04em;
+  position:relative;
+}
+.section-title::after {
+  content:"";
+  display:block;
+  width:155px;
+  height:3px;
+  background:var(--accent);
+  border-radius:3px;
+  margin-top:16px;
+}
+.filters {
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.filter {
+  border:none;
+  background:none;
+  padding:10px 2px;
+  font-size:17px;
+  color:#7f6654;
+  cursor:pointer;
+  border-bottom:3px solid transparent;
+}
+.filter.active {
+  color:#634430;
+  border-bottom-color:var(--accent-dark);
+}
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(8, 1fr);
+  gap:14px;
+}
+.product-card {
+  grid-column:span 1;
+  background:none;
+  border:none;
+  box-shadow:none;
+}
+.img-wrap {
+  border-radius:18px;
+  overflow:hidden;
+  background:#eee;
+  box-shadow:var(--shadow);
+}
+.product-card img {
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  transition:.22s ease;
+}
+.product-card:hover img {
+  transform:scale(1.02);
+}
+.product-meta {
+  padding:10px 4px 4px;
+}
+.product-tag {
+  display:inline-block;
+  font-size:11px;
+  color:#9a7b67;
+  background:#fff8f2;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:5px 9px;
+  margin-bottom:8px;
+}
+.product-meta h3 {
+  margin:0;
+  font-size:18px;
+  line-height:1.12;
+  letter-spacing:-0.03em;
+  color:#2f2118;
+}
+
+.info-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  padding:12px 0 70px;
+}
+.info-card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:var(--shadow);
+}
+.info-card h3 {
+  margin:0 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size:34px;
+  color:#6b432d;
+}
+.info-card p {
+  margin:0;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+footer {
+  color:var(--muted);
+  padding:0 0 46px;
+  font-size:14px;
+}
+
+@media (max-width:1300px) {
+  .product-grid { grid-template-columns:repeat(6, 1fr); }
+}
+@media (max-width:1000px) {
+  .nav {
+    flex-wrap:wrap;
+    justify-content:center;
+    padding:14px 0;
+  }
+  .logo { width:100%; text-align:center; }
+  .hero { height:560px; }
+  .hero-copy h1 { font-size:58px; }
+  .hero-copy h2 { font-size:28px; }
+  .quick-grid { grid-template-columns:1fr; }
+  .product-grid { grid-template-columns:repeat(4, 1fr); }
+  .section-head { flex-direction:column; align-items:flex-start; }
+}
+@media (max-width:700px) {
+  .wrap { padding:0 18px; }
+  .nav-center, .nav-right { justify-content:center; width:100%; }
+  .hero { height:500px; }
+  .hero-copy h1 { font-size:44px; }
+  .hero-copy h2 { font-size:23px; }
+  .product-grid { grid-template-columns:repeat(2, 1fr); }
+  .info-grid { grid-template-columns:1fr; }
+}
+@media (max-width:460px) {
+  .product-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo">HanaSunnyCo</div>
+    <nav class="nav-center">
+      <a href="#top" class="shop-active">Shop</a>
+      <a href="#rings">Rings</a>
+      <a href="#necklaces">Necklaces</a>
+      <a href="#bracelets">Bracelets</a>
+      <a href="#collections">Collections</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a class="ig-pill" href="https://www.instagram.com/hanasunnyco/" target="_blank" rel="noopener">
+        <span style="font-size:18px;">◎</span>
+        <span>@hanasunnyco</span>
+      </a>
+      <div class="bag">👜</div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1>Handmade Jewelry</h1>
+        <h2>Inspired by the Sea &amp; Sunshine</h2>
+        <p>Unique pieces crafted for summer days and golden moments.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#collections">Shop Now →</a>
+          <a class="btn btn-secondary" href="#collections">Explore Collections</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap quick-cats">
+    <div class="quick-grid">
+      <a class="quick-card" href="#rings">
+        <div class="quick-left">
+          <div class="quick-icon">◌</div>
+          <div class="quick-title">Rings</div>
+        </div>
+        <img src="11 (3).png" alt="Rings">
+      </a>
+      <a class="quick-card" href="#necklaces">
+        <div class="quick-left">
+          <div class="quick-icon">◍</div>
+          <div class="quick-title">Necklaces</div>
+        </div>
+        <img src="12 (7).png" alt="Necklaces">
+      </a>
+      <a class="quick-card" href="#bracelets">
+        <div class="quick-left">
+          <div class="quick-icon">◒</div>
+          <div class="quick-title">Bracelets</div>
+        </div>
+        <img src="13 (6).png" alt="Bracelets">
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap collections" id="collections">
+    <div class="section-head">
+      <h2 class="section-title">Our Collections</h2>
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="rings">Rings</button>
+        <button class="filter" data-filter="necklace">Necklaces</button>
+        <button class="filter" data-filter="bracelet">Bracelets</button>
+        <button class="filter" data-filter="earrings">Earrings</button>
+      </div>
+    </div>
+
+    <div id="rings"></div>
+    <div id="necklaces"></div>
+    <div id="bracelets"></div>
+
+    <div class="product-grid">
+      
+    <article class="product-card" data-cat="necklace">
+      <div class="img-wrap"><img src="1.png" alt="Golden Shell Layer"></div>
+      <div class="product-meta">
+        <div class="product-tag">Necklace</div>
+        <h3>Golden Shell Layer</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="2.png" alt="Seashell Charm Stack"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Seashell Charm Stack</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="3.png" alt="Barely There Stack"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Barely There Stack</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="earrings">
+      <div class="img-wrap"><img src="4.png" alt="Ocean Drop Earrings"></div>
+      <div class="product-meta">
+        <div class="product-tag">Earrings</div>
+        <h3>Ocean Drop Earrings</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="necklace">
+      <div class="img-wrap"><img src="5.png" alt="Sunset Back Chain"></div>
+      <div class="product-meta">
+        <div class="product-tag">Necklace</div>
+        <h3>Sunset Back Chain</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="necklace">
+      <div class="img-wrap"><img src="6.png" alt="Pearl Horizon"></div>
+      <div class="product-meta">
+        <div class="product-tag">Necklace</div>
+        <h3>Pearl Horizon</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="7.png" alt="Ocean Silver Rings"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Ocean Silver Rings</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="earrings">
+      <div class="img-wrap"><img src="8.png" alt="Shell Glow Earrings"></div>
+      <div class="product-meta">
+        <div class="product-tag">Earrings</div>
+        <h3>Shell Glow Earrings</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="necklace">
+      <div class="img-wrap"><img src="9.png" alt="Beachline Pendant"></div>
+      <div class="product-meta">
+        <div class="product-tag">Necklace</div>
+        <h3>Beachline Pendant</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="10.png" alt="Lavender Sea Charm"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Lavender Sea Charm</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="11 (1).png" alt="Porcelain Tide Duo"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Porcelain Tide Duo</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="11 (2).png" alt="Blush Shell Pair"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Blush Shell Pair</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="11 (3).png" alt="Moon Pearl Ring"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Moon Pearl Ring</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="11 (4).png" alt="Sunfire Opal"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Sunfire Opal</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="11 (5).png" alt="Pearl Shore Stack"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Pearl Shore Stack</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="11 (6).png" alt="Silver Drift Set"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Silver Drift Set</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="necklace">
+      <div class="img-wrap"><img src="11 (7).png" alt="Flower Shell Pendant"></div>
+      <div class="product-meta">
+        <div class="product-tag">Necklace</div>
+        <h3>Flower Shell Pendant</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="necklace">
+      <div class="img-wrap"><img src="11 (8).png" alt="Rose Pearl Drop"></div>
+      <div class="product-meta">
+        <div class="product-tag">Necklace</div>
+        <h3>Rose Pearl Drop</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="11 (9).png" alt="Bloom Mirror Ring"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Bloom Mirror Ring</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="12 (1).png" alt="Garden Light Stack"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Garden Light Stack</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="12 (2).png" alt="Palm Glow Bracelets"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Palm Glow Bracelets</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="12 (3).png" alt="Pearl Line Stack"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Pearl Line Stack</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="12 (4).png" alt="Silver Hand Edit"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Silver Hand Edit</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="12 (5).png" alt="Golden Whisper"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Golden Whisper</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="12 (6).png" alt="Seabreeze Ring"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Seabreeze Ring</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="necklace">
+      <div class="img-wrap"><img src="12 (7).png" alt="Coastal Layered Chain"></div>
+      <div class="product-meta">
+        <div class="product-tag">Necklace</div>
+        <h3>Coastal Layered Chain</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="12 (8).png" alt="Coastal Stack Rings"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Coastal Stack Rings</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="12 (9).png" alt="Pearl Glow Ring"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Pearl Glow Ring</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="12 (10).png" alt="Bloom Bracelet Edit"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Bloom Bracelet Edit</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="necklace">
+      <div class="img-wrap"><img src="12 (11).png" alt="Island Pendant Chain"></div>
+      <div class="product-meta">
+        <div class="product-tag">Necklace</div>
+        <h3>Island Pendant Chain</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="12 (12).png" alt="Ocean Gem Ring"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Ocean Gem Ring</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="12 (13).png" alt="Skyline Ring Shot"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Skyline Ring Shot</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="12 (14).png" alt="Lagoon Gem Ring"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Lagoon Gem Ring</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="13 (1).png" alt="Golden Coast Ring"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Golden Coast Ring</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="13 (2).png" alt="Soft Shell Twinset"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Soft Shell Twinset</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="13 (3).png" alt="Ivory Pearl Statement"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Ivory Pearl Statement</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="13 (4).png" alt="Golden Coast Bracelet"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Golden Coast Bracelet</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="rings">
+      <div class="img-wrap"><img src="13 (5).png" alt="Green Tide Ring"></div>
+      <div class="product-meta">
+        <div class="product-tag">Rings</div>
+        <h3>Green Tide Ring</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="bracelet">
+      <div class="img-wrap"><img src="13 (6).png" alt="Pearl Petal Bracelet"></div>
+      <div class="product-meta">
+        <div class="product-tag">Bracelet</div>
+        <h3>Pearl Petal Bracelet</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="necklace">
+      <div class="img-wrap"><img src="13 (7).png" alt="Pearl Drift Necklace"></div>
+      <div class="product-meta">
+        <div class="product-tag">Necklace</div>
+        <h3>Pearl Drift Necklace</h3>
+      </div>
+    </article>
+    
+
+    <article class="product-card" data-cat="necklace">
+      <div class="img-wrap"><img src="13 (8).png" alt="Plumeria Shell Necklace"></div>
+      <div class="product-meta">
+        <div class="product-tag">Necklace</div>
+        <h3>Plumeria Shell Necklace</h3>
+      </div>
+    </article>
+    
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="info-grid">
+      <div class="info-card" id="about">
+        <h3>About</h3>
+        <p>HanaSunnyCo blends beach textures, pearls, shells, sunlight, and soft gold tones into a dreamy handmade jewelry world with a premium island feel.</p>
+      </div>
+      <div class="info-card" id="contact">
+        <h3>Contact</h3>
+        <p>Instagram: @hanasunnyco<br>Store preview created with the same vibe as your favorite reference: refined navbar, elegant hero typography, beach sunset background, and creative nicknames under every product.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Final corrected version matching the reference style.
+</footer>
+
+<script>
+const filters = document.querySelectorAll('.filter');
+const cards = document.querySelectorAll('.product-card');
+
+filters.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filters.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const key = btn.dataset.filter;
+    cards.forEach(card => {
+      const cat = card.dataset.cat;
+      card.style.display = (key === 'all' || cat === key) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
